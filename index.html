@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awwwards Designer Portfolio</title>
+    <style>
+        :root { --orange: #FF6600; --bg: #FFFFFF; --text: #000000; }
+        body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Times New Roman', serif; cursor: none; overflow-x: hidden; }
+        
+        /* Custom Cursor */
+        #cursor { position: fixed; width: 20px; height: 20px; background: var(--orange); border-radius: 50%; pointer-events: none; z-index: 9999; transition: transform 0.1s; }
+        
+        /* Typography */
+        h1 { font-size: 15vw; margin: 0; line-height: 0.9; text-transform: uppercase; }
+        .parallax { transition: transform 0.1s ease-out; }
+        
+        /* Layout */
+        .container { padding: 10vw; }
+        .project-item { margin: 100px 0; overflow: hidden; position: relative; }
+        .img-wrap { width: 100%; height: 60vh; background: #eee; transition: transform 0.5s; }
+        .project-item:hover .img-wrap { transform: scale(1.05) rotate(2deg); }
+    </style>
+</head>
+<body>
+    <div id="cursor"></div>
+    <div class="container">
+        <h1 class="parallax" data-speed="0.2">Visionary<br>Designer</h1>
+        <div class="project-item">
+            <div class="img-wrap" style="background: #ccc;"></div>
+            <p style="color: var(--orange);">Project 01 / Selected Work</p>
+        </div>
+    </div>
+
+    <script>
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', e => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        window.addEventListener('scroll', () => {
+            const parallax = document.querySelector('.parallax');
+            let offset = window.pageYOffset;
+            parallax.style.transform = `translateY(${offset * 0.5}px)`;
+        });
+    </script>
+</body>
+</html>
